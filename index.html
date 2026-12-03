@@ -1,11 +1,23 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style></head><body><title>Jacoweek 2026 Map</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Peta wayfinding tidak resmi Jakarta Coffee Week 2026 di ICE BSD Hall 9–10: cari tenant, arahkan ke booth, simpan rencana & catatan di HP.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Jacoweek 2026 Map">
+<meta property="og:description" content="Peta wayfinding tidak resmi Jakarta Coffee Week 2026 di ICE BSD Hall 9–10: cari tenant, arahkan ke booth, simpan rencana & catatan di HP.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C20 4 11 13 11 25c0 16 21 35 21 35s21-19 21-35C53 13 44 4 32 4z' fill='%23EF4F8E'/%3E%3Ccircle cx='32' cy='25' r='9' fill='%23fff'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Jacoweek 2026 Map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one-screen app — full-bleed pannable map, floating search on top, bottom sheet for a booth, tab bar at the bottom. */
-:root{
+:root{color-scheme:light;
   --sky:#22A9E6; --sun:#FFE600; --pink:#EF4F8E; --ink:#121418;
   --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#F3F6F8; --fg:#121418; --muted:#5E6873; --line:#E3E8ED;
   --floor:#FFFFFF; --grid:#EEF3F6; --ground:#EAF6FB; --grass:#BFE8C9; --grass2:#8FD3A4; --wall:#121418; --aisle:#F7FAFC; --walk:#DDEFF8;
@@ -18,20 +30,6 @@
   --body:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --shadow:0 6px 22px rgba(18,20,24,.12), 0 1px 3px rgba(18,20,24,.10);
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0F1318; --surface:#1A2027; --surface2:#232B34; --fg:#EEF2F6; --muted:#9AA5B1; --line:#2F3944;
-  --floor:#1B222A; --grid:#222A33; --ground:#121A21; --grass:#1E3A2A; --grass2:#2C5A3E; --wall:#C9D3DD; --aisle:#161C23; --walk:#1C2A36;
-  --c-fill:#4A2433; --c-side:#2E1520; --a-fill:#163A4D; --a-side:#0D2330; --b-fill:#433E12; --b-side:#29260A;
-  --f-fill:#4A341F; --f-side:#2C1F12; --z-fill:#3A2B4D; --z-side:#231A2F; --x-fill:#2A323C; --x-side:#1B2128;
-  --vis-fill:#1C4630; --vis-side:#0F2A1C; --sel:#FFFFFF; --shadow:0 6px 24px rgba(0,0,0,.45);
-  color-scheme:dark }}
-:root[data-theme="dark"]{
-  --bg:#0F1318; --surface:#1A2027; --surface2:#232B34; --fg:#EEF2F6; --muted:#9AA5B1; --line:#2F3944;
-  --floor:#1B222A; --grid:#222A33; --ground:#121A21; --grass:#1E3A2A; --grass2:#2C5A3E; --wall:#C9D3DD; --aisle:#161C23; --walk:#1C2A36;
-  --c-fill:#4A2433; --c-side:#2E1520; --a-fill:#163A4D; --a-side:#0D2330; --b-fill:#433E12; --b-side:#29260A;
-  --f-fill:#4A341F; --f-side:#2C1F12; --z-fill:#3A2B4D; --z-side:#231A2F; --x-fill:#2A323C; --x-side:#1B2128;
-  --vis-fill:#1C4630; --vis-side:#0F2A1C; --sel:#FFFFFF; --shadow:0 6px 24px rgba(0,0,0,.45);
-  color-scheme:dark }
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -54,8 +52,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08);white-space:nowrap}
 .chip .dot{width:9px;height:9px;border-radius:3px}
 .chip[aria-pressed="true"]{background:#121418;color:#fff;border-color:#121418}
-:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}}
 .results{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);max-height:52vh;overflow:auto;border:1.5px solid var(--line)}
 .result{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;background:transparent;border-bottom:1px solid var(--line)}
 .result:last-child{border-bottom:0}
@@ -260,7 +256,8 @@ svg:not(.lod0) .zl{opacity:.06}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-
+</head>
+<body>
 <div class="app">
   <div class="views">
     <!-- MAP -->
@@ -1456,4 +1453,5 @@ startView();
 let rw = innerWidth; addEventListener("resize", ()=>{ if (!selected && Math.abs(innerWidth-rw)>40){ rw = innerWidth; startView(); } });
 goTab(location.hash.slice(1) || "peta", true);
 </script>
-</body></html>
+</body>
+</html>
