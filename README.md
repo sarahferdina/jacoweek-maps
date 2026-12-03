@@ -2,7 +2,7 @@
 
 Peta wayfinding mobile (tidak resmi) untuk **Jakarta Coffee Week 2026** di ICE BSD Hall 9–10.
 
-**Buka:** https://sarahferdina.github.io/jacoweek-maps/
+**Buka:** https://jacoweek-maps.vercel.app/
 
 ## Fitur
 - Peta seluruh hall dengan logo, nama, dan nomor booth, plus pintu masuk dan parkir
