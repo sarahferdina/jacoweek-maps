@@ -1,19 +1,19 @@
 # Jacoweek 2026 Map
 
-Peta wayfinding mobile (tidak resmi) untuk **Jakarta Coffee Week 2026** di ICE BSD Hall 9–10.
+Unofficial mobile wayfinding map for **Jakarta Coffee Week 2026** at ICE BSD Hall 9–10.
 
-**Buka:** https://jacoweek-maps.vercel.app/
+**Open:** https://jacoweek-maps.vercel.app/
 
-## Fitur
-- Peta seluruh hall dengan logo, nama, dan nomor booth, plus pintu masuk dan parkir
-- Cari tenant atau kode booth
-- **Arahkan**: pilih titik "Dari" dan "Ke", lalu ikuti petunjuk belokan
-- Tandai tenant "Mau datang" dan "Sudah mampir", lalu buat **Rute keliling semua**
-- Catatan bebas per tenant
+## Features
+- Full hall map with logos, names and booth numbers, plus entrances and parking
+- Search by tenant or booth code, with a short description per tenant
+- **Directions**: choose "From" and "To", add more stops, and follow the turn-by-turn steps
+- Star tenants "Want to go" or "Visited", drag to set your order, then **Route through all**
+- Free-form notes per tenant
 
-Tanda, catatan, dan rencana disimpan **hanya di browser HP kamu** (localStorage). Tidak perlu login dan tidak ada data yang dikirim ke server.
+Stars, notes and plans are stored **only in your phone's browser** (localStorage). No login and nothing is sent to a server.
 
-
-## Catatan
-- Panduan ini tidak resmi. Tata letak dan nama tenant mengikuti floor plan publik dan bisa berubah di lokasi.
-- Logo adalah milik brand masing-masing dan hanya dipakai sebagai penanda di peta. Lisensi CC0 di repo ini berlaku untuk kode dan data peta, **tidak** untuk logo brand.
+## Notes
+- This guide is unofficial. Layout and tenant names follow the public floor plan and may change on site.
+- Descriptions are summarised from public profiles and web results and may be out of date.
+- Logos belong to their brands and are used only as map markers. The CC0 licence covers the code and map data, **not** brand logos.
