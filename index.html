@@ -1022,9 +1022,13 @@ const grid = new Uint8Array(GW*GH);   // 1 = walkable
     const door = inR(x,y,1438,980,1596,1000);
     grid[j*GW+i] = (hall || outside || door) ? 1 : 0;
   }
+  // obstacles block a cell only when the cell's centre falls on them,
+  // so the narrow aisles between booth rows stay walkable
+  const blockC = (x0,y0,x1,y1,pad)=>{ for (let j=0;j<GH;j++){ const cy=j*GS+GS/2; if (cy<y0-pad||cy>y1+pad) continue; for (let i=0;i<GW;i++){ const cx=i*GS+GS/2; if (cx>=x0-pad && cx<=x1+pad) grid[j*GW+i]=0; } } };
+  // walls block every cell they touch
   const block = (x0,y0,x1,y1,pad)=>{ for (let j=Math.max(0,Math.floor((y0-pad)/GS)); j<=Math.min(GH-1,Math.floor((y1+pad)/GS)); j++) for (let i=Math.max(0,Math.floor((x0-pad)/GS)); i<=Math.min(GW-1,Math.floor((x1+pad)/GS)); i++) grid[j*GW+i]=0; };
-  booths.forEach(b=> block(b.x, b.y, b.x+b.w, b.y+b.h+DEPTH, 2));
-  feats.forEach(f=> block(f.x, f.y, f.x+f.w, f.y+f.h+DEPTH, 2));
+  booths.forEach(b=> blockC(b.x, b.y, b.x+b.w, b.y+b.h+DEPTH, 2));
+  feats.forEach(f=> blockC(f.x, f.y, f.x+f.w, f.y+f.h+DEPTH, 2));
   // hall wall (bottom) except the door gap
   block(0,986,1434,996,0); block(1600,986,1730,996,0);
   // F&B zone wall on its hall side; open at the bottom
@@ -1051,10 +1055,17 @@ const reach = new Uint8Array(GW*GH);
 })();
 /* entry cells for a booth: reachable walkway cells around its edge.
    Booths squeezed against a wall or a neighbour get a wider search. */
+const inHall = (x,y)=> x>=4 && x<=1726 && y>=4 && y<=986;
 function boothCells(b){
+  // a booth inside the hall is reached from inside the hall, never from
+  // the other side of a wall (and the same for booths outside)
+  const side = inHall(b.x+b.w/2, b.y+b.h/2);
   for (const pad of [14, 22, 32, 48, 72]){
     const out=[]; const x0=Math.floor((b.x-pad)/GS), x1=Math.floor((b.x+b.w+pad)/GS), y0=Math.floor((b.y-pad)/GS), y1=Math.floor((b.y+b.h+DEPTH+pad)/GS);
-    for (let j=y0;j<=y1;j++) for (let i=x0;i<=x1;i++) if (i>=0&&j>=0&&i<GW&&j<GH&&grid[j*GW+i]&&reach[j*GW+i]) out.push(j*GW+i);
+    for (let j=y0;j<=y1;j++) for (let i=x0;i<=x1;i++){
+      if (i<0||j<0||i>=GW||j>=GH) continue; const k=j*GW+i;
+      if (grid[k]&&reach[k]&&inHall(i*GS+GS/2, j*GS+GS/2)===side) out.push(k);
+    }
     if (out.length) return out;
   }
   return [];
