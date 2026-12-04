@@ -1,0 +1,16 @@
+{
+  "name": "jacoweek-maps",
+  "version": "1.0.0",
+  "description": "Unofficial mobile wayfinding map for Jakarta Coffee Week 2026 at ICE BSD Hall 9–10",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'No build step required for static HTML'"
+  },
+  "keywords": ["map", "wayfinding", "jakarta-coffee-week"],
+  "author": "",
+  "license": "CC0-1.0",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}

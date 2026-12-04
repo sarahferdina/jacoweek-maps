@@ -266,6 +266,10 @@ svg:not(.lod0) .zl{opacity:.06}
 .pn{font-weight:800;font-variant-numeric:tabular-nums;min-width:18px;text-align:center}
 .addstop{margin:10px 0 0}
 </style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="app">
@@ -1515,11 +1519,5 @@ startView();
 let rw = innerWidth; addEventListener("resize", ()=>{ if (!selected && Math.abs(innerWidth-rw)>40){ rw = innerWidth; startView(); } });
 goTab(location.hash.slice(1) || "peta", true);
 </script>
-<script>
-  window.va = window.va || function () { 
-    (window.vaq = window.vaq || []).push(arguments); 
-  };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
