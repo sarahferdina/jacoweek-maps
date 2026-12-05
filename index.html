@@ -110,7 +110,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .act.go{background:var(--sky);border-color:var(--sky);color:#fff;grid-column:1/-1}
 a.info-card{color:inherit;text-decoration:none}
 .pill-link{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--sky);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
-.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;background:#1668C7;color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;z-index:3;white-space:nowrap;transition:opacity .4s}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;background:#1668C7;color:#fff;font-size:13px;padding:8px 14px;border-radius:18px;z-index:3;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;text-align:center;transition:opacity .4s}
 
 /* map svg classes */
 .floor{fill:var(--floor)}
@@ -253,7 +253,7 @@ svg:not(.lod0) .zl{opacity:.06}
 .tab[aria-current="page"] svg{color:var(--fg)}
 .tab[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--pink)}
 .tab .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--sun);color:#14161A;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;border:1.5px solid var(--ink)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#1668C7;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#1668C7;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:var(--shadow);width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .toast.blue{background:#1668C7;color:#fff}
 .desc{margin:10px 0 0;font-size:13.5px;line-height:1.5}
