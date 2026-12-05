@@ -39,5 +39,19 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/exhibitors",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/plan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/info",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -266,6 +266,7 @@ svg:not(.lod0) .zl{opacity:.06}
 .pn{font-weight:800;font-variant-numeric:tabular-nums;min-width:18px;text-align:center}
 .addstop{margin:10px 0 0}
 </style>
+<script>window.JCW_PATHS = true;</script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -1346,10 +1347,10 @@ function planItems(){
   const keys = new Set([...Object.keys(state.fav), ...Object.keys(state.notes)]);
   const rank = k => { const i = (state.order||[]).indexOf(k); return i<0 ? 1e9 : i; };
   return [...keys].map(k=>tenants.find(t=>t.key===k)).filter(Boolean)
-    .sort((a,b)=> rank(a.key)-rank(b.key) || ZONE_ORDER[a.cat]-ZONE_ORDER[b.cat] || (a.booths[0].x-b.booths[0].x));
+    .sort((a,b)=> isVis(a.key)-isVis(b.key) || rank(a.key)-rank(b.key) || ZONE_ORDER[a.cat]-ZONE_ORDER[b.cat] || (a.booths[0].x-b.booths[0].x));
 }
 function saveOrder(keys){ state.order = keys; persist(); }
-function movePlan(k, d){ const o = planItems().map(t=>t.key), i = o.indexOf(k), j = i+d; if (i<0||j<0||j>=o.length) return; [o[i],o[j]]=[o[j],o[i]]; saveOrder(o); renderPlan(); }
+function movePlan(k, d){ const o = planItems().map(t=>t.key), i = o.indexOf(k), j = i+d; if (i<0||j<0||j>=o.length||isVis(o[i])!==isVis(o[j])) return; [o[i],o[j]]=[o[j],o[i]]; saveOrder(o); renderPlan(); }
 /* drag a card by its handle (works with touch and mouse) */
 function enableDrag(stack){
   stack.querySelectorAll(".drag").forEach(h=> h.onpointerdown = e=>{
@@ -1357,8 +1358,11 @@ function enableDrag(stack){
     const card = h.closest(".plan-card"), page = document.getElementById("v-rencana");
     card.classList.add("dragging");
     const move = ev=>{
-      const others = [...stack.children].filter(c=>c!==card);
-      const next = others.find(c=>{ const r=c.getBoundingClientRect(); return ev.clientY < r.top + r.height/2; });
+      const group = [...stack.children].filter(c=>c.classList.contains("done")===card.classList.contains("done"));
+      const others = group.filter(c=>c!==card);
+      let next = others.find(c=>{ const r=c.getBoundingClientRect(); return ev.clientY < r.top + r.height/2; });
+      if (!next && others.length) next = others[others.length-1].nextElementSibling;
+      if (!others.length) return;
       if (next !== card.nextElementSibling) stack.insertBefore(card, next || null);
       if (ev.clientY < 90) page.scrollTop -= 14; else if (ev.clientY > innerHeight-120) page.scrollTop += 14;
     };
@@ -1384,13 +1388,13 @@ function renderPlan(){
       <button class="btn" id="showOnMap">${ICONS.star} Show on map</button>
       <button class="btn" id="copyPlan"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg> Copy list</button>
     </div>
-    <p class="lede" style="margin:0 0 10px">Drag ⠿ or use the arrows to set your visiting order. The route follows it from top to bottom.</p>
+    <p class="lede" style="margin:0 0 10px">Drag ⠿ or use the arrows to set your visiting order. The route follows it from top to bottom. Visited tenants move to the bottom.</p>
     <div class="stack" id="planStack">` + items.map((t,i)=>{
       const nt = noteOf(t.key); const vis = isVis(t.key);
       const sub = t.cat==='act' ? "Activities" : `${tenantCodes(t).join(", ")} · ${t.booths[0].zone}`;
       return `<div class="plan-card ${vis?"done":""}" data-key="${esc(t.key)}">
         <div class="hd"><button class="drag" aria-label="Drag to reorder"><svg width="16" height="20" viewBox="0 0 16 20" fill="currentColor"><circle cx="5" cy="4" r="1.7"/><circle cx="11" cy="4" r="1.7"/><circle cx="5" cy="10" r="1.7"/><circle cx="11" cy="10" r="1.7"/><circle cx="5" cy="16" r="1.7"/><circle cx="11" cy="16" r="1.7"/></svg></button><span class="pn">${i+1}</span>${logoHTML(t.booths[0],"logo-sm")}<div class="t"><b>${esc(t.name||"Not listed")}</b><small>${esc(sub)}</small></div>
-          <div class="ord"><button class="mini" data-up="${esc(t.key)}" aria-label="Move up" ${i===0?"disabled":""}>↑</button><button class="mini" data-down="${esc(t.key)}" aria-label="Move down" ${i===items.length-1?"disabled":""}>↓</button></div></div>
+          <div class="ord"><button class="mini" data-up="${esc(t.key)}" aria-label="Move up" ${i===0||isVis(items[i-1].key)!==vis?"disabled":""}>↑</button><button class="mini" data-down="${esc(t.key)}" aria-label="Move down" ${i===items.length-1||isVis(items[i+1].key)!==vis?"disabled":""}>↓</button></div></div>
         <textarea data-note="${esc(t.key)}" aria-label="Notes for ${esc(t.name||"booth")}" placeholder="Add a note…">${esc(nt)}</textarea>
         <div class="ft"><button class="btn" data-map="${esc(t.key)}">View on map</button><button class="btn ok" data-vis="${esc(t.key)}" aria-pressed="${vis}">${vis?"✓ Visited":"Mark as visited"}</button></div>
       </div>`;}).join("") + `</div>
@@ -1481,17 +1485,27 @@ function renderInfo(){
    TABS
    ========================================================= */
 const TABS = ["peta","daftar","rencana","info"];
-function goTab(name, fromHash){
+/* On the deployed site each tab has its own URL, so analytics counts them separately. */
+const PATHS = {peta:"/", daftar:"/exhibitors", rencana:"/plan", info:"/info"};
+const usePaths = !!window.JCW_PATHS && location.protocol.startsWith("http");
+const tabFromURL = ()=> location.hash.slice(1) || (usePaths && TABS.find(t=>PATHS[t]===location.pathname.replace(/(.)\/$/,"$1"))) || "peta";
+function goTab(name, fromURL){
   if (!TABS.includes(name)) name = "peta";
   TABS.forEach(t=>{ document.getElementById("v-"+t).hidden = t!==name; });
   document.querySelectorAll(".tab").forEach(b=>{ if (b.dataset.tab===name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if (name==="daftar") renderList();
   if (name==="rencana") renderPlan();
   if (name==="info") renderInfo();
-  if (!fromHash){ try { history.replaceState(null, "", name==="peta" ? location.pathname+location.search : "#"+name); } catch(e){} }
+  try {
+    if (usePaths){
+      if (location.pathname!==PATHS[name] && !fromURL) history.pushState(null, "", PATHS[name]+location.search);
+      else if (location.hash) history.replaceState(null, "", PATHS[name]+location.search);   /* old #links */
+    } else if (!fromURL) history.replaceState(null, "", name==="peta" ? location.pathname+location.search : "#"+name);
+  } catch(e){}
 }
 document.querySelectorAll(".tab").forEach(b=> b.onclick = ()=> goTab(b.dataset.tab));
-addEventListener("hashchange", ()=> goTab(location.hash.slice(1), true));
+addEventListener("hashchange", ()=> goTab(tabFromURL(), true));
+addEventListener("popstate", ()=> goTab(tabFromURL(), true));
 function updateBadge(){
   const n = new Set([...Object.keys(state.fav), ...Object.keys(state.notes)]).size;
   const el = document.getElementById("planBadge"); el.hidden = !n; el.textContent = n;
@@ -1517,7 +1531,7 @@ function startView(){
 }
 startView();
 let rw = innerWidth; addEventListener("resize", ()=>{ if (!selected && Math.abs(innerWidth-rw)>40){ rw = innerWidth; startView(); } });
-goTab(location.hash.slice(1) || "peta", true);
+goTab(tabFromURL(), true);
 </script>
 </body>
 </html>
