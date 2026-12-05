@@ -110,7 +110,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .act.go{background:var(--sky);border-color:var(--sky);color:#fff;grid-column:1/-1}
 a.info-card{color:inherit;text-decoration:none}
 .pill-link{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--sky);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
-.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;background:var(--ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;z-index:3;white-space:nowrap;transition:opacity .4s}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;background:#1668C7;color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;z-index:3;white-space:nowrap;transition:opacity .4s}
 
 /* map svg classes */
 .floor{fill:var(--floor)}
@@ -253,7 +253,7 @@ svg:not(.lod0) .zl{opacity:.06}
 .tab[aria-current="page"] svg{color:var(--fg)}
 .tab[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--pink)}
 .tab .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--sun);color:#14161A;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;border:1.5px solid var(--ink)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#1668C7;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .toast.blue{background:#1668C7;color:#fff}
 .desc{margin:10px 0 0;font-size:13.5px;line-height:1.5}
@@ -830,7 +830,7 @@ document.getElementById("btnDoor").onclick = ()=>{
   showPulseAt(1517, 990, 50);
   toast("Entrance: IN / OUT at the bottom right of the hall, next to the Ticket Box");
 };
-let hintTimer = setTimeout(hideHint, 6000);
+let hintTimer = setTimeout(hideHint, 2600);
 function hideHint(){ const h=document.getElementById("hint"); if(h){ h.style.opacity=0; setTimeout(()=>h.remove(),400);} clearTimeout(hintTimer); }
 
 function showPulseAt(cx, cy, r){
@@ -991,7 +991,7 @@ function renderSheet(){
     ${others.length ? `<div class="also">Also at booth ${others.map(o=>`<button data-go="${esc(o.code)}">${esc(displayCode(o.code))}</button>`).join(", ")}</div>`:""}
     ${!b.name ? `<div class="also">This booth's tenant isn't named on the official floor plan. You can still star it and add notes.</div>`:""}
     <div class="actions">
-      <button class="act" id="shHere" aria-pressed="${routeFrom===b.code}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> ${routeFrom===b.code?"I'm here ✓":"I'm here"}</button>
+      <button class="act" id="shHere" aria-pressed="${routeFrom===b.code}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> ${routeFrom===b.code?"I'm not here":"I'm here"}</button>
       <button class="act go" id="shGo" style="grid-column:auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7.2 2.3L12.5 20Z"/></svg> Directions</button>
       <button class="act favbtn" id="shFav" aria-pressed="${fav}">${ICONS.star.replace(/14/g,"18")} ${fav?"Want to go ✓":"Want to go"}</button>
       <button class="act visbtn" id="shVis" aria-pressed="${vis}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg> Visited</button>
@@ -1006,7 +1006,7 @@ function renderSheet(){
   sheet.querySelector("#shFav").onclick = ()=>{ toggleFav(b.key); renderSheet(); };
   sheet.querySelector("#shVis").onclick = ()=>{ toggleVis(b.key); renderSheet(); if (isVis(b.key)) toast("Visited ✓ Booth is now green"); };
   sheet.querySelector("#shGo").onclick = ()=> navigateTo(b);
-  sheet.querySelector("#shHere").onclick = ()=>{ setFrom(b.code); renderSheet(); toast("Your location: "+placeLabel(b.code)+". Pick a tenant, then tap “Directions”."); };
+  sheet.querySelector("#shHere").onclick = ()=>{ if (routeFrom===b.code){ setFrom("main"); renderSheet(); toast("Location removed. Directions start from the entrance."); return; } setFrom(b.code); renderSheet(); toast("Your location: "+placeLabel(b.code)+". Pick a tenant, then tap “Directions”."); };
   sheet.querySelectorAll("[data-go]").forEach(x=> x.onclick = ()=> select(byCode[x.dataset.go], true));
   const ta = sheet.querySelector("#shNote");
   ta.addEventListener("input", ()=>{ setNote(b.key, ta.value); document.getElementById("shSaved").textContent = "Saving…"; clearTimeout(ta._t); ta._t=setTimeout(()=>{ const el=document.getElementById("shSaved"); if(el) el.textContent = syncText; },900); });
@@ -1023,7 +1023,7 @@ function toggleVis(k){ if (state.visited[k]) delete state.visited[k]; else state
 function setNote(k, v){ if (v.trim()) { state.notes[k]=v; if (!state.fav[k]) { state.fav[k]=true; updateBadge(); } } else delete state.notes[k]; persist(); paintBooths(); }
 
 /* ---------- toast ---------- */
-function toast(msg, ms, cls){ const t = document.getElementById("toast"); t.textContent = msg; t.className = "toast" + (cls ? " "+cls : ""); t.hidden=false; clearTimeout(toast.t); toast.t = setTimeout(()=>t.hidden=true, ms || 2600); }
+function toast(msg, ms, cls){ const t = document.getElementById("toast"); t.textContent = msg; t.className = "toast" + (cls ? " "+cls : ""); t.hidden=false; clearTimeout(toast.t); toast.t = setTimeout(()=>t.hidden=true, Math.min(ms || 2600, 3000)); }
 
 
 /* =========================================================
